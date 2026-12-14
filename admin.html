@@ -16,6 +16,13 @@
   <div id="negado" class="msg erro" hidden>Só o administrador vê este painel. <a href="conta.html">Entre com a conta de admin</a>.</div>
 
   <div id="painel" hidden>
+    <section class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:16px">
+      <div style="flex:1 1 320px">
+        <div class="rot">Modo retração</div>
+        <p class="sub" style="margin:8px 0 0;font-size:14px">Ligado: só vale o sinal que toca a 1ª taxa da retração; o resultado conta a partir desse preço. Se não tocar, o sinal é apagado. O script obedece no minuto seguinte.</p>
+      </div>
+      <button class="btn" id="modo" type="button" aria-pressed="false" style="min-width:220px">Carregando…</button>
+    </section>
     <div class="grade" id="numeros"></div>
 
     <div class="painel" style="margin-top:20px">

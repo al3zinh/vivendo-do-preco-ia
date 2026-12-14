@@ -62,8 +62,23 @@ $('form').addEventListener('submit', (ev) => {
 });
 $('busca').addEventListener('input', desenharAlunos);
 
+function mostrarModo(ligado) {
+  const b = $('modo');
+  b.textContent = ligado ? 'Modo retração: LIGADO' : 'Modo retração: DESLIGADO';
+  b.className = 'btn' + (ligado ? '' : ' sec');
+  b.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+  b.dataset.ligado = ligado ? '1' : '';
+}
+$('modo').addEventListener('click', async () => {
+  const b = $('modo'), novo = !b.dataset.ligado;
+  b.disabled = true;
+  try { await rpc('admin_definir_modo_retracao', { p_ligado: novo }); mostrarModo(novo); }
+  catch (e) { $('msg').replaceChildren(h('div', { class: 'msg erro' }, 'Não deu para mudar o modo: ' + e.message)); }
+  b.disabled = false;
+});
+
 async function iniciar() {
-  try { await Promise.all([resumo(), carregarAlunos()]); $('painel').hidden = false; }
+  try { await Promise.all([resumo(), carregarAlunos(), rpc('modo_retracao').then(mostrarModo)]); $('painel').hidden = false; }
   catch (e) { $('negado').hidden = false; $('script').hidden = true; return; }
   setInterval(() => { if (!document.hidden) resumo().catch(() => {}); }, 30000);
 }
