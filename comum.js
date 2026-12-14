@@ -1,0 +1,97 @@
+// Partes comuns: conexão com o Supabase, topo, menu de baixo (celular), relógio, sino e ajudantes.
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+export const SUPA_URL = 'https://lnneobipnlzrlizaigez.supabase.co';
+export const SUPA_KEY = 'sb_publishable_uOa0hrWxD0_P9ndq6imzqA_It7g0j7A';   // chave pública (pode ficar no site)
+export const sb = createClient(SUPA_URL, SUPA_KEY);
+
+export const ROTULO = { CALL: 'COMPRA', PUT: 'VENDA' };   // o servidor guarda CALL/PUT; o aluno vê compra/venda
+export const SETA = { CALL: '↑', PUT: '↓' };
+export const RES = { WIN: '✓ WIN', LOSS: '✕ LOSS' };
+const TZ = 'America/Sao_Paulo';
+export const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+export const mss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+// Cria elemento com texto seguro: h('div', {class:'x'}, 'texto', filho)
+export function h(tag, attrs, ...filhos) {
+  const el = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] != null && attrs[k] !== false) el.setAttribute(k, attrs[k]);
+  }
+  for (const f of filhos) if (f != null && f !== false) el.append(f.nodeType ? f : String(f));
+  return el;
+}
+export function svg(paths, tam = 22, cor = 'currentColor', larg = 2) {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ width: tam, height: tam, viewBox: '0 0 24 24', fill: 'none', stroke: cor, 'stroke-width': larg, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
+  for (const d of paths) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); s.append(p); }
+  return s;
+}
+export const ICONE = {
+  sino: ['M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9', 'M10 21a2 2 0 0 0 4 0'],
+  sinal: ['M3 17l5-5 4 4 8-9'], ranking: ['M4 20V10', 'M10 20V4', 'M16 20v-7', 'M22 20H2'],
+  historico: ['M8 6h13', 'M8 12h13', 'M8 18h13', 'M3 6h.01', 'M3 12h.01', 'M3 18h.01'],
+  conta: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'],
+  cadeado: ['M7 11V7a5 5 0 0 1 10 0v4', 'M5 11h14v10H5z'],
+};
+
+// ----- Som do alerta (liga/desliga fica salvo neste navegador) -----
+let audio = null;
+export function somLigado() { try { return localStorage.getItem('vdp-som') !== '0'; } catch (e) { return true; } }
+function acordarAudio() { try { audio = audio || new AudioContext(); if (audio.state === 'suspended') audio.resume(); } catch (e) { audio = null; } }
+export function apitar() {
+  if (!somLigado()) return;
+  acordarAudio();
+  if (!audio || audio.state !== 'running') return;
+  [0, 0.18].forEach((t, i) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = i ? 1320 : 880;
+    g.gain.setValueAtTime(0.0001, audio.currentTime + t);
+    g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + t + 0.15);
+    o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.16);
+  });
+}
+addEventListener('pointerdown', acordarAudio, { once: true });
+
+// ----- Topo, menu de baixo e aviso de risco -----
+const PAGINAS = [['sinal', 'Sinal', 'index.html'], ['historico', 'Histórico', 'historico.html'], ['planos', 'Planos VIP', 'planos.html'], ['conta', 'Conta', 'conta.html']];
+export function montar(atual, aoMudarSom) {
+  const sino = h('button', { class: 'sino' + (somLigado() ? ' on' : ''), 'aria-label': 'Ligar ou desligar o alerta sonoro', title: 'Alerta sonoro',
+    onclick: () => {
+      const on = !somLigado();
+      try { localStorage.setItem('vdp-som', on ? '1' : '0'); } catch (e) {}
+      sino.classList.toggle('on', on);
+      if (on) { acordarAudio(); apitar(); }
+      if (aoMudarSom) aoMudarSom(on);
+    } }, svg(ICONE.sino, 20));
+  const relogio = h('span', { class: 'mono' });
+  const tique = () => { relogio.textContent = new Date().toLocaleTimeString('pt-BR', { timeZone: TZ }); };
+  tique(); setInterval(tique, 1000);
+  document.body.prepend(h('header', { class: 'topo' }, h('div', { class: 'in' },
+    h('a', { class: 'logo', href: 'index.html' }, 'VIVENDO DO PREÇO', h('b', {}, '.IA')),
+    h('nav', { class: 'menu' }, ...PAGINAS.map(([id, nome, url]) => h('a', { href: url, class: id === atual ? 'ativo' : null }, nome))),
+    h('span', { class: 'relogio' }, h('i', { class: 'pisca' }), relogio, h('span', { class: 'txt sub' }, 'Brasília')),
+    sino)));
+  const baixo = [['sinal', 'Sinal', 'index.html', ICONE.sinal], ['ranking', 'Ranking', 'historico.html#ranking', ICONE.ranking],
+    ['historico', 'Histórico', 'historico.html', ICONE.historico], ['conta', 'Conta', 'conta.html', ICONE.conta]];
+  document.body.append(
+    h('p', { class: 'aviso' }, 'Opções binárias são de alto risco. Resultados passados não garantem resultados futuros. Este site não é recomendação de investimento.'),
+    h('nav', { class: 'baixo' }, ...baixo.map(([id, nome, url, ic]) => h('a', { href: url, class: id === atual ? 'ativo' : null }, svg(ic), nome))));
+}
+
+// ----- Ajudantes dos sinais -----
+export function linhaSinal(s) {
+  const d = s.direction;
+  return h('div', { class: 'linha-s' },
+    h('span', { class: 'h mono' }, hora(s.entry_time)), h('span', { class: 'a' }, s.asset),
+    h('span', { class: 'd mono ' + (d === 'CALL' ? 'verde' : 'vermelho') }, d ? SETA[d] + ' ' + ROTULO[d] : '—'),
+    h('span', { class: 'pilula ' + s.result }, RES[s.result] || s.result));
+}
+export async function rpc(nome, args) {
+  const { data, error } = await sb.rpc(nome, args || {});
+  if (error) throw error;
+  return data;
+}

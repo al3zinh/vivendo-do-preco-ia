@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivendo do Preço IA — sinal ao vivo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="conteudo">
+  <div class="painel">
+    <section class="col1"><div id="sinal" class="sinal"><div class="vazio">Carregando…</div></div></section>
+    <section class="col2">
+      <div class="placar" id="placar">
+        <div><b class="mono verde" id="pWin">–</b><span>WIN</span></div>
+        <div><b class="mono vermelho" id="pLoss">–</b><span>LOSS</span></div>
+        <div><b class="mono" id="pTaxa">–</b><span>ACERTO HOJE</span></div>
+        <div><b class="mono amarelo" id="pSeq">–</b><span>SEQ. MÁX</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 4px 2px">
+        <span class="rot">Sala · anteriores</span><a href="historico.html" style="font-size:13px">Ver tudo</a>
+      </div>
+      <div id="sala" style="display:flex;flex-direction:column;gap:8px"><div class="vazio">Carregando…</div></div>
+    </section>
+    <aside class="col3 card" id="ranking-card">
+      <div class="rot">Ranking dos ativos · hoje</div>
+      <div class="rank" id="rank"><div class="vazio">Carregando…</div></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

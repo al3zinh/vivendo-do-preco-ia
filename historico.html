@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivendo do Preço IA — histórico e ranking</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="conteudo">
+  <h1>Histórico</h1>
+  <p class="sub" style="margin:0 0 20px">Sinais fechados, com o resultado registrado no fechamento da vela. Empate conta como WIN (na corretora paga como WIN).</p>
+  <div class="grade" id="periodos"></div>
+
+  <div class="filtros">
+    <label>Período<select id="fDias"><option value="1">Hoje</option><option value="7">7 dias</option><option value="30">30 dias</option></select></label>
+    <label>Ativo<select id="fAtivo"><option value="">Todos</option></select></label>
+    <label>Resultado<select id="fRes"><option value="">Todos</option><option value="WIN">WIN</option><option value="LOSS">LOSS</option></select></label>
+  </div>
+  <div class="caixa-tab">
+    <table class="tabela">
+      <thead><tr><th>Entrada</th><th>Ativo</th><th>Direção</th><th>Sinal</th><th>Defesas</th><th>Mão</th><th>Entrada</th><th>Fechamento</th><th>Resultado</th></tr></thead>
+      <tbody id="linhas"><tr><td colspan="9" class="vazio">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
+    <span class="sub" id="info" style="font-size:13px"></span>
+    <div style="display:flex;gap:8px"><button class="btn sec" id="ant">Anterior</button><button class="btn sec" id="prox">Próxima</button></div>
+  </div>
+
+  <section id="ranking" class="card" style="margin-top:28px">
+    <div class="rot">Ranking dos ativos · hoje</div>
+    <div class="rank" id="rank"><div class="vazio">Carregando…</div></div>
+  </section>
+</main>
+<script type="module" src="historico.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vivendo do Preço IA — admin</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="conteudo" style="max-width:900px">
+  <h1>Admin · VIP</h1>
+  <p class="sub" style="margin:0 0 20px">Libere ou tire o VIP pelo e-mail de cadastro do aluno.</p>
+  <form class="card filtros" id="form" style="margin-top:0">
+    <label style="flex:2 1 240px">E-mail do aluno<input id="email" type="email" required></label>
+    <label style="flex:1 1 140px">Dias de VIP<input id="dias" type="number" min="0" value="30" required></label>
+    <button class="btn" type="submit">Salvar</button>
+    <div id="msg" style="flex-basis:100%"></div>
+  </form>
+  <p class="sub" style="font-size:12px">0 dias tira o VIP na hora.</p>
+  <div class="caixa-tab" style="margin-top:18px">
+    <table class="tabela"><thead><tr><th>E-mail</th><th>VIP até</th><th>Cadastro</th><th></th></tr></thead><tbody id="lista"><tr><td colspan="4" class="vazio">Carregando…</td></tr></tbody></table>
+  </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
