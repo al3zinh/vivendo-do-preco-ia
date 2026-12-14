@@ -4,22 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Vivendo do Preço IA — admin</title>
+<title>Vivendo do Preço IA — painel de admin</title>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<main class="conteudo" style="max-width:900px">
-  <h1>Admin · VIP</h1>
-  <p class="sub" style="margin:0 0 20px">Libere ou tire o VIP pelo e-mail de cadastro do aluno.</p>
-  <form class="card filtros" id="form" style="margin-top:0">
-    <label style="flex:2 1 240px">E-mail do aluno<input id="email" type="email" required></label>
-    <label style="flex:1 1 140px">Dias de VIP<input id="dias" type="number" min="0" value="30" required></label>
-    <button class="btn" type="submit">Salvar</button>
-    <div id="msg" style="flex-basis:100%"></div>
-  </form>
-  <p class="sub" style="font-size:12px">0 dias tira o VIP na hora.</p>
-  <div class="caixa-tab" style="margin-top:18px">
-    <table class="tabela"><thead><tr><th>E-mail</th><th>VIP até</th><th>Cadastro</th><th></th></tr></thead><tbody id="lista"><tr><td colspan="4" class="vazio">Carregando…</td></tr></tbody></table>
+<main class="conteudo">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <div><h1>Painel de admin</h1><p class="sub" style="margin:0">Atualiza sozinho a cada 30 segundos.</p></div>
+    <div id="script" class="msg">Verificando o script…</div>
+  </div>
+  <div id="negado" class="msg erro" hidden>Só o administrador vê este painel. <a href="conta.html">Entre com a conta de admin</a>.</div>
+
+  <div id="painel" hidden>
+    <div class="grade" id="numeros"></div>
+
+    <div class="painel" style="margin-top:20px">
+      <section class="card" style="flex:999 1 520px;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="rot">Alunos</div>
+          <input id="busca" type="search" placeholder="Buscar e-mail…" aria-label="Buscar aluno por e-mail" style="max-width:260px">
+        </div>
+        <form id="form" class="filtros" style="margin:16px 0">
+          <label style="flex:2 1 220px">Liberar VIP para (e-mail)<input id="email" type="email" required></label>
+          <label style="flex:1 1 110px">Dias<input id="dias" type="number" min="1" value="30" required></label>
+          <button class="btn" type="submit">Liberar</button>
+          <div id="msg" style="flex-basis:100%"></div>
+        </form>
+        <div class="caixa-tab">
+          <table class="tabela"><thead><tr><th>E-mail</th><th>Status</th><th>Cadastro</th><th>VIP rápido</th></tr></thead>
+            <tbody id="lista"><tr><td colspan="4" class="vazio">Carregando…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <aside class="card" style="flex:1 1 340px;min-width:0">
+        <div class="rot">Últimos sinais recebidos</div>
+        <div id="sinais" style="display:flex;flex-direction:column;gap:6px;margin-top:14px"><div class="vazio">Carregando…</div></div>
+      </aside>
+    </div>
   </div>
 </main>
 <script type="module" src="admin.js"></script>
