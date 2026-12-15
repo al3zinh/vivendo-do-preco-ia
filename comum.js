@@ -105,7 +105,8 @@ export function pref() {
 // argumentos das funções do servidor (sinal_ao_vivo, estatisticas, historico)
 export function filtro() {
   const p = pref();
-  return { p_retracao: !!p.retracao, p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forca_min: (p.forcaMin || 80) > 80 ? p.forcaMin : null };
+  return { p_retracao: false,   // o modo retração saiu: a retração fica só como linha no gráfico da extensão
+    p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forca_min: (p.forcaMin || 80) > 80 ? p.forcaMin : null };
 }
 // Botões "Modo retração" e "Ativos". aoMudar() é chamado depois de cada troca.
 export function barraFiltros(aoMudar) {
@@ -156,5 +157,5 @@ export function barraFiltros(aoMudar) {
       h('div', { class: 'rot', style: 'margin-top:14px' }, 'Ou escolha cada um'), grupos);
   }
   mostrar();
-  return h('div', { class: 'barra-f' }, h('div', { class: 'botoes' }, btRet, btForte, btAt), caixa);
+  return h('div', { class: 'barra-f' }, h('div', { class: 'botoes' }, btForte, btAt), caixa);
 }
