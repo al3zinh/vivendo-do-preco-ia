@@ -9,7 +9,10 @@ const ANEL = 2 * Math.PI * 52;
 
 montar('sinal', (on) => { if (refEq) refEq.style.display = on ? '' : 'none'; });
 // trocar o modo ou os ativos não é sinal novo: não apita
-document.querySelector('.conteudo').prepend(barraFiltros(() => { chave = null; dados = null; buscarAoVivo(); buscarPlacar(); }));
+document.querySelector('.palco').before(barraFiltros(() => { chave = null; dados = null; buscarAoVivo(); buscarPlacar(); }));
+// quantos ativos a IA lê
+rpc('ativos_lista').then((l) => { if (l && l.length) document.getElementById('leitura').textContent = l.length + ' ativos lidos a cada vela de 1 minuto: defesas, travamentos e retrações.'; }).catch(() => {});
+const ARCO = 2 * Math.PI * 50;
 
 function desenharSinal(novo) {
   const s = dados.sinal;
@@ -97,6 +100,11 @@ function desenharSala() {
   const sala = document.getElementById('sala');
   const ult = dados.ultimos || [];
   sala.replaceChildren(...(ult.length ? ult.slice(0, 8).map(linhaSinal) : [h('div', { class: 'vazio' }, 'Nenhum sinal fechado ainda.')]));
+  // fita no topo com os últimos resultados (duas voltas seguidas para rolar sem emenda)
+  const itens = ult.map((u) => h('span', { class: 'fita-i' }, h('b', {}, u.asset), ' ',
+    h('span', { class: u.direction === 'CALL' ? 'verde' : 'vermelho' }, u.direction === 'CALL' ? '▲' : '▼'), ' ',
+    h('span', { class: 'fita-r ' + u.result }, u.result === 'NAO_PEGOU' ? 'não pegou' : u.result)));
+  document.getElementById('fita').replaceChildren(...itens, ...itens.map((n) => n.cloneNode(true)));
 }
 
 async function buscarAoVivo() {
@@ -126,7 +134,9 @@ function mostrarPlacar(p) {
   document.getElementById('pNao').textContent = p.nao_pegou ?? 0;
   document.getElementById('pNaoBox').hidden = !ret;
   document.getElementById('placar').classList.toggle('q5', ret);
-  document.getElementById('pTaxa').textContent = p.taxa == null ? '–' : String(p.taxa).replace('.', ',') + '%';
+  document.getElementById('pTaxa').textContent = p.taxa == null ? '–' : Math.round(p.taxa) + '%';
+  const arco = document.getElementById('arcoTaxa');
+  arco.style.strokeDasharray = ARCO; arco.style.strokeDashoffset = ARCO * (1 - (p.taxa || 0) / 100);
 }
 
 async function buscarPlacar() {

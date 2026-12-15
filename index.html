@@ -6,26 +6,34 @@
 <title>Vivendo do Preço IA — sinal ao vivo</title>
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="pg-sinal">
+<div class="fita" aria-label="Últimos resultados"><div class="fita-trilho" id="fita"></div></div>
 <main class="conteudo">
-  <div class="painel">
-    <section class="col1"><div id="sinal" class="sinal"><div class="vazio">Carregando…</div></div></section>
-    <section class="col2">
-      <div class="placar" id="placar">
-        <div><b class="mono verde" id="pWin">–</b><span>WIN</span></div>
-        <div><b class="mono vermelho" id="pLoss">–</b><span>LOSS</span></div>
-        <div id="pNaoBox" hidden><b class="mono sub" id="pNao">–</b><span>NÃO PEGOU</span></div>
-        <div><b class="mono" id="pTaxa">–</b><span>ACERTO HOJE</span></div>
-        <div><b class="mono amarelo" id="pSeq">–</b><span>SEQ. MÁX</span></div>
+  <section class="cabeca">
+    <h1 class="manchete">A IA está lendo o preço <span class="ao-vivo"><i class="pisca"></i>ao vivo</span></h1>
+    <p class="sub" id="leitura">Defesas, travamentos e retrações em cada vela de 1 minuto.</p>
+  </section>
+  <div class="palco">
+    <aside class="lado lado-esq">
+      <div class="medidor card">
+        <div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trilho"/><circle cx="60" cy="60" r="50" class="arco" id="arcoTaxa"/></svg>
+          <div><b class="mono disp" id="pTaxa">–</b><span>acerto hoje</span></div></div>
+        <div class="placar" id="placar">
+          <div><b class="mono verde" id="pWin">–</b><span>WIN</span></div>
+          <div><b class="mono vermelho" id="pLoss">–</b><span>LOSS</span></div>
+          <div id="pNaoBox" hidden><b class="mono sub" id="pNao">–</b><span>não pegou</span></div>
+          <div><b class="mono amarelo" id="pSeq">–</b><span>seguidos</span></div>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 4px 2px">
-        <span class="rot">Sala · anteriores</span><a href="historico.html" style="font-size:13px">Ver tudo</a>
+      <div class="card ranking-mini" id="ranking-card">
+        <h2 class="tit">Ativos que mais acertam hoje</h2>
+        <div class="rank" id="rank"><div class="vazio">Carregando…</div></div>
       </div>
-      <div id="sala" style="display:flex;flex-direction:column;gap:8px"><div class="vazio">Carregando…</div></div>
-    </section>
-    <aside class="col3 card" id="ranking-card">
-      <div class="rot">Ranking dos ativos · hoje</div>
-      <div class="rank" id="rank"><div class="vazio">Carregando…</div></div>
+    </aside>
+    <section class="centro"><div class="halo" aria-hidden="true"></div><div id="sinal" class="sinal"><div class="vazio">Carregando…</div></div></section>
+    <aside class="lado lado-dir">
+      <div class="tit-linha"><h2 class="tit">Sala ao vivo</h2><a href="historico.html">Ver histórico</a></div>
+      <div id="sala" class="sala"><div class="vazio">Carregando…</div></div>
     </aside>
   </div>
 </main>
