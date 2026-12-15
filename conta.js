@@ -1,5 +1,5 @@
 // Entrar, criar conta, trocar senha e ver o status do VIP.
-import { montar, sb, h } from './comum.js?v=20261215d';
+import { montar, sb, h } from './comum.js?v=20261215e';
 
 montar('conta');
 const area = document.getElementById('area');
