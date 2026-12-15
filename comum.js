@@ -106,7 +106,8 @@ export function pref() {
 export function filtro() {
   const p = pref();
   return { p_retracao: false,   // o modo retração saiu: a retração fica só como linha no gráfico da extensão
-    p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forca_min: (p.forcaMin || 80) > 80 ? p.forcaMin : null };
+    p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forca_min: (p.forcaMin || 80) > 80 ? p.forcaMin : null,
+    ...(p.tf === 5 ? { p_tf: 'M5' } : {}) };   // 1 min não manda p_tf (o servidor usa M1)
 }
 // Botões "Modo retração" e "Ativos". aoMudar() é chamado depois de cada troca.
 export function barraFiltros(aoMudar) {
@@ -119,6 +120,8 @@ export function barraFiltros(aoMudar) {
   const regua = h('input', { type: 'range', min: 80, max: 98, step: 1, value: 80, 'aria-label': 'Força mínima dos sinais',
     oninput: (e) => { valForca.textContent = e.target.value; }, onchange: (e) => { p.forcaMin = +e.target.value; salvar(); } });
   const btForte = h('label', { class: 'chave regua-f', title: 'Arraste para escolher a força mínima dos sinais (80 = todos)' }, '★ Força mínima', regua, valForca);
+  // 1 min / 5 min: qual tempo de vela o aluno opera
+  const btTf = h('button', { class: 'chave', type: 'button', title: 'Tempo das velas dos sinais', onclick: () => { p.tf = p.tf === 5 ? 1 : 5; salvar(); } }, '⏱ 1 min');
   const btAt = h('button', { class: 'chave', type: 'button', 'aria-expanded': 'false', onclick: () => alternar() }, 'Ativos: Todos ▾');
   const caixa = h('div', { class: 'escolha card', hidden: true });
   function texto() {
@@ -128,6 +131,7 @@ export function barraFiltros(aoMudar) {
   function mostrar() {
     btRet.classList.toggle('on', p.retracao); btRet.setAttribute('aria-pressed', p.retracao ? 'true' : 'false');
     regua.value = p.forcaMin || 80; valForca.textContent = regua.value; btForte.classList.toggle('on', (p.forcaMin || 80) > 80);
+    btTf.textContent = p.tf === 5 ? '⏱ 5 min' : '⏱ 1 min'; btTf.classList.toggle('on', p.tf === 5); btTf.setAttribute('aria-pressed', p.tf === 5 ? 'true' : 'false');
     btAt.lastChild.textContent = 'Ativos: ' + texto() + ' ▾';
     btAt.classList.toggle('on', p.cat !== 'todos' || p.ativos.length > 0);
     if (!caixa.hidden) desenhar();
@@ -157,5 +161,5 @@ export function barraFiltros(aoMudar) {
       h('div', { class: 'rot', style: 'margin-top:14px' }, 'Ou escolha cada um'), grupos);
   }
   mostrar();
-  return h('div', { class: 'barra-f' }, h('div', { class: 'botoes' }, btForte, btAt), caixa);
+  return h('div', { class: 'barra-f' }, h('div', { class: 'botoes' }, btTf, btForte, btAt), caixa);
 }

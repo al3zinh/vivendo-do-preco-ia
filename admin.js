@@ -1,6 +1,6 @@
 // Painel de admin: status do script, números, alunos com VIP rápido e últimos sinais.
 // As funções admin_* no servidor recusam quem não é admin; esta tela só mostra o resultado.
-import { montar, rpc, h, dataHora, hora, ROTULO, SETA, RES } from './comum.js?v=20261215c';
+import { montar, rpc, h, dataHora, hora, ROTULO, SETA, RES } from './comum.js?v=20261215d';
 
 montar('conta');
 const $ = (id) => document.getElementById(id);
