@@ -1,5 +1,5 @@
 // Painel ao vivo: card do sinal, placar, sala (últimos) e ranking.
-import { montar, rpc, h, svg, ICONE, ROTULO, hora, mss, linhaSinal, apitar, somLigado, barraFiltros, filtro } from './comum.js';
+import { montar, rpc, h, svg, ICONE, ROTULO, hora, mss, linhaSinal, apitar, somLigado, barraFiltros, filtro } from './comum.js?v=20261215b';
 
 const elSinal = document.getElementById('sinal');
 let dados = null, offset = 0, chave = null, refTempo = null, refAnel = null, refResto = null, refEq = null, refPassou = null, refSub = null;

@@ -1,5 +1,5 @@
 // Histórico paginado com filtros, taxas por período e ranking de hoje.
-import { montar, rpc, h, ROTULO, SETA, RES, dataHora, barraFiltros, filtro } from './comum.js';
+import { montar, rpc, h, ROTULO, SETA, RES, dataHora, barraFiltros, filtro } from './comum.js?v=20261215b';
 
 montar('historico');
 document.querySelector('.conteudo h1').after(barraFiltros(() => { pagina = 0; ajustarResultado(); ajustarResultado(); periodos().catch(() => {}); carregar(); }));

@@ -71,7 +71,7 @@ export function montar(atual, aoMudarSom) {
   const tique = () => { relogio.textContent = new Date().toLocaleTimeString('pt-BR', { timeZone: TZ }); };
   tique(); setInterval(tique, 1000);
   document.body.prepend(h('header', { class: 'topo' }, h('div', { class: 'in' },
-    h('a', { class: 'logo', href: 'index.html' }, 'VIVENDO DO PREÇO', h('b', {}, '.IA')),
+    h('a', { class: 'logo', href: 'index.html' }, h('img', { src: 'icone.png', alt: '', width: 26, height: 26, style: 'vertical-align:middle;margin-right:8px;border-radius:6px' }), 'VIVENDO DO PREÇO', h('b', {}, '.IA')),
     h('nav', { class: 'menu' }, ...PAGINAS.map(([id, nome, url]) => h('a', { href: url, class: id === atual ? 'ativo' : null }, nome))),
     h('span', { class: 'relogio' }, h('i', { class: 'pisca' }), relogio, h('span', { class: 'txt sub' }, 'Brasília')),
     sino)));
