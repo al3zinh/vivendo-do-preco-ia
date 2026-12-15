@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivendo do Preço IA — extensão</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css?v=20261215c">
+</head>
+<body>
+<main class="conteudo" style="max-width:760px">
+  <h1>Extensão do Chrome</h1>
+  <p class="sub" style="margin:0 0 22px">O sinal ao vivo numa janelinha por cima da corretora, com alerta sonoro, troca de ativo e a linha da retração no gráfico.</p>
+  <div class="card">
+    <div class="rot verde">Versão 1.8.0</div>
+    <a class="btn" href="extensao-sinais.zip?v=1.8.0" download="extensao-sinais.zip" style="width:100%;margin:18px 0 22px">Baixar extensão (.zip)</a>
+    <div class="rot">Como instalar (uma vez só)</div>
+    <ol style="line-height:1.7;margin:10px 0 18px;padding-left:20px">
+      <li>Descompacte o arquivo baixado. Vai aparecer a pasta <b>extensao-sinais</b>. Guarde num lugar fixo (ex.: Documentos) e não apague.</li>
+      <li>No Chrome, abra <span class="mono">chrome://extensions</span></li>
+      <li>Ligue <b>Modo do desenvolvedor</b> (canto de cima, à direita).</li>
+      <li>Clique em <b>Carregar sem compactação</b> e escolha a pasta <b>extensao-sinais</b>.</li>
+      <li>No ícone de quebra-cabeça do Chrome, fixe <b>Vivendo do Preço IA — Sinais</b>.</li>
+    </ol>
+    <div class="rot">Como atualizar</div>
+    <p style="line-height:1.7;margin:10px 0 18px">Baixe de novo, descompacte e substitua os arquivos da pasta antiga pelos novos. Depois, em <span class="mono">chrome://extensions</span>, clique na setinha de recarregar da extensão.</p>
+    <div class="rot">Como usar</div>
+    <p style="line-height:1.7;margin:10px 0 0">Abra a corretora e clique no ícone da extensão. Na primeira vez, entre com a sua conta do site. Quem tem VIP vê COMPRA/VENDA.</p>
+  </div>
+  <p class="sub" style="font-size:12px;margin-top:16px">Opções binárias são de alto risco. Os sinais são análises e não garantem lucro.</p>
+</main>
+<script type="module">
+import { montar } from './comum.js?v=20261215c';
+montar('extensao');
+</script>
+</body>
+</html>

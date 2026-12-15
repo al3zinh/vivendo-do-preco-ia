@@ -57,7 +57,7 @@ export function apitar() {
 addEventListener('pointerdown', acordarAudio, { once: true });
 
 // ----- Topo, menu de baixo e aviso de risco -----
-const PAGINAS = [['sinal', 'Sinal', 'index.html'], ['historico', 'Histórico', 'historico.html'], ['planos', 'Planos VIP', 'planos.html'], ['conta', 'Conta', 'conta.html']];
+const PAGINAS = [['sinal', 'Sinal', 'index.html'], ['historico', 'Histórico', 'historico.html'], ['extensao', 'Extensão', 'extensao.html'], ['planos', 'Planos VIP', 'planos.html'], ['conta', 'Conta', 'conta.html']];
 export function montar(atual, aoMudarSom) {
   const sino = h('button', { class: 'sino' + (somLigado() ? ' on' : ''), 'aria-label': 'Ligar ou desligar o alerta sonoro', title: 'Alerta sonoro',
     onclick: () => {
