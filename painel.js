@@ -10,7 +10,6 @@ const ANEL = 2 * Math.PI * 52;
 montar('sinal', (on) => { if (refEq) refEq.style.display = on ? '' : 'none'; });
 // trocar o modo ou os ativos não é sinal novo: não apita
 document.querySelector('.conteudo').prepend(barraFiltros(() => { chave = null; dados = null; buscarAoVivo(); buscarPlacar(); }));
-const precoTxt = (v) => String(+(+v).toPrecision(10));
 
 function desenharSinal(novo) {
   const s = dados.sinal;
@@ -60,8 +59,7 @@ function desenharSinal(novo) {
   const pr = s.retracao_preco ?? (s.retracao && s.retracao[0] ? s.retracao[0].preco : null);
   if (pr != null) {
     const ret = filtro().p_retracao;
-    elSinal.append(h('div', { class: 'ret' }, h('span', {}, ret ? 'ENTRE SÓ NA RETRAÇÃO' : 'RETRAÇÃO'), h('b', { class: 'mono' }, precoTxt(pr))));
-    if (ret) elSinal.append(h('div', { class: 'aviso-ret' }, 'Não chegou na linha até os 32 s? Não entre: conta como "não pegou".'));
+    if (ret) elSinal.append(h('div', { class: 'aviso-ret' }, 'Entre só na linha da retração do gráfico. Não chegou até os 32 s? Não entre.'));
   }
   elSinal.append(refPassou);
   tique();
