@@ -60,6 +60,30 @@ label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--sub)
 .vazio{color:var(--sub);text-align:center;padding:22px 0;font-size:14px}
 .tranca{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px;color:#B6BDCE}
 
+.pilula.NAO_PEGOU{font-size:10px;color:var(--sub)}
+.ret{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:12px 16px;border-radius:14px;border:1.5px solid currentColor;min-width:240px}
+.sinal.CALL .ret{color:var(--verde);background:#04261A}.sinal.PUT .ret{color:var(--vermelho);background:#2A0812}
+.ret span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;font-weight:700}.ret b{font-size:24px}
+.aviso-ret{font-size:12px;color:var(--sub);margin-top:8px}
+.placar.q5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* modo retração e ativos */
+.barra-f{margin:0 0 16px}
+.barra-f .botoes{display:flex;gap:10px;flex-wrap:wrap}
+.chave{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #2A3550;background:var(--card);color:#B6BDCE;font-weight:700;cursor:pointer}
+.chave:hover{color:var(--texto)}
+.chave .bola{width:32px;height:18px;border-radius:99px;background:var(--linha);position:relative;flex:none}
+.chave .bola::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--sub);transition:transform .15s}
+.chave.on{border-color:var(--verde);color:var(--verde)}.chave.on .bola{background:#04261A}.chave.on .bola::after{transform:translateX(14px);background:var(--verde)}
+.escolha{margin-top:10px;padding:18px;max-width:560px}
+.escolha .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.escolha .cat{min-height:40px;border-radius:10px;border:1px solid #2A3550;background:var(--bg);color:#B6BDCE;font-weight:700;cursor:pointer}
+.escolha .cat.on{border-color:var(--verde);color:var(--verde);background:#04261A}
+.escolha .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px;margin-top:6px;max-height:260px;overflow:auto}
+.escolha .lista .g{grid-column:1/-1;margin:10px 0 2px}
+.escolha label.marca{flex-direction:row;align-items:center;gap:8px;color:var(--texto);font-size:14px;padding:6px 0;cursor:pointer}
+.escolha label.marca input{width:16px;height:16px;padding:0;accent-color:var(--verde)}
+
 /* tabelas e formulários */
 .tabela{width:100%;border-collapse:collapse}
 .caixa-tab{background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow-x:auto}
@@ -94,4 +118,6 @@ h1{font-family:Unbounded,sans-serif;font-size:30px;margin:0 0 6px}
   .baixo a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:var(--sub);font-size:11px;min-height:44px}
   .baixo a.ativo{color:var(--verde)}
   h1{font-size:24px}
+  .escolha .cats{grid-template-columns:repeat(2,1fr)}
+  .placar.q5 b{font-size:17px}.placar span{font-size:9px}
 }

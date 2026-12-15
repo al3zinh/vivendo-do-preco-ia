@@ -7,7 +7,7 @@ export const sb = createClient(SUPA_URL, SUPA_KEY);
 
 export const ROTULO = { CALL: 'COMPRA', PUT: 'VENDA' };   // o servidor guarda CALL/PUT; o aluno vê compra/venda
 export const SETA = { CALL: '↑', PUT: '↓' };
-export const RES = { WIN: '✓ WIN', LOSS: '✕ LOSS' };
+export const RES = { WIN: '✓ WIN', LOSS: '✕ LOSS', NAO_PEGOU: 'NÃO PEGOU' };
 const TZ = 'America/Sao_Paulo';
 export const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
 export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -94,4 +94,61 @@ export async function rpc(nome, args) {
   const { data, error } = await sb.rpc(nome, args || {});
   if (error) throw error;
   return data;
+}
+
+// ----- Preferências do aluno: modo retração e ativos que ele opera (ficam salvas neste navegador) -----
+const CATS = [['todos', 'Todos'], ['cripto', 'Cripto'], ['forex', 'Forex'], ['commodities', 'Commodities']];
+export function pref() {
+  try { return Object.assign({ retracao: false, cat: 'todos', ativos: [] }, JSON.parse(localStorage.getItem('vdp-pref') || '{}')); }
+  catch (e) { return { retracao: false, cat: 'todos', ativos: [] }; }
+}
+// argumentos das funções do servidor (sinal_ao_vivo, estatisticas, historico)
+export function filtro() {
+  const p = pref();
+  return { p_retracao: !!p.retracao, p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null };
+}
+// Botões "Modo retração" e "Ativos". aoMudar() é chamado depois de cada troca.
+export function barraFiltros(aoMudar) {
+  let p = pref(), lista = null;
+  const salvar = () => { try { localStorage.setItem('vdp-pref', JSON.stringify(p)); } catch (e) {} mostrar(); aoMudar(); };
+  const btRet = h('button', { class: 'chave', type: 'button', title: 'Ligado: só conta o WIN pego na retração; se o preço não chegou, fica "não pegou"',
+    onclick: () => { p.retracao = !p.retracao; salvar(); } }, h('i', { class: 'bola' }), 'Modo retração');
+  const btAt = h('button', { class: 'chave', type: 'button', 'aria-expanded': 'false', onclick: () => alternar() }, 'Ativos: Todos ▾');
+  const caixa = h('div', { class: 'escolha card', hidden: true });
+  function texto() {
+    if (p.ativos.length) return p.ativos.length === 1 ? p.ativos[0] : p.ativos.length + ' ativos';
+    return (CATS.find((c) => c[0] === p.cat) || CATS[0])[1];
+  }
+  function mostrar() {
+    btRet.classList.toggle('on', p.retracao); btRet.setAttribute('aria-pressed', p.retracao ? 'true' : 'false');
+    btAt.lastChild.textContent = 'Ativos: ' + texto() + ' ▾';
+    btAt.classList.toggle('on', p.cat !== 'todos' || p.ativos.length > 0);
+    if (!caixa.hidden) desenhar();
+  }
+  async function alternar() {
+    caixa.hidden = !caixa.hidden; btAt.setAttribute('aria-expanded', caixa.hidden ? 'false' : 'true');
+    if (caixa.hidden) return;
+    desenhar();
+    if (!lista) { try { lista = await rpc('ativos_lista'); } catch (e) { lista = []; } desenhar(); }
+  }
+  function desenhar() {
+    const grupos = h('div', { class: 'lista' });
+    if (!lista) grupos.append(h('div', { class: 'sub' }, 'Carregando os ativos…'));
+    else {
+      let g = null;
+      for (const a of lista) {
+        if (a.categoria !== g) { g = a.categoria; grupos.append(h('div', { class: 'rot g' }, g)); }
+        grupos.append(h('label', { class: 'marca' }, h('input', { type: 'checkbox', checked: p.ativos.includes(a.ativo) || null, onchange: (e) => {
+          p.ativos = e.target.checked ? [...new Set([...p.ativos, a.ativo])] : p.ativos.filter((x) => x !== a.ativo);
+          p.cat = 'todos'; salvar();
+        } }), a.ativo));
+      }
+    }
+    caixa.replaceChildren(h('div', { class: 'rot' }, 'Quais ativos você opera'),
+      h('div', { class: 'cats' }, ...CATS.map(([id, nome]) => h('button', { type: 'button', class: 'cat' + (p.cat === id && !p.ativos.length ? ' on' : ''),
+        onclick: () => { p.cat = id; p.ativos = []; salvar(); } }, nome))),
+      h('div', { class: 'rot', style: 'margin-top:14px' }, 'Ou escolha cada um'), grupos);
+  }
+  mostrar();
+  return h('div', { class: 'barra-f' }, h('div', { class: 'botoes' }, btRet, btAt), caixa);
 }
