@@ -67,6 +67,20 @@ label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--sub)
 .aviso-ret{font-size:12px;color:var(--sub);margin-top:8px}
 .placar.q5{grid-template-columns:repeat(5,minmax(0,1fr))}
 
+.selo{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;border-radius:99px;background:linear-gradient(90deg,#FFC24B,#FF8A3D);color:#1A0E00;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 0 22px rgba(255,194,75,.45)}
+.forca{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#B6BDCE;font-family:'JetBrains Mono',monospace}
+.forca .barra-f2{width:120px;height:7px;border-radius:99px;background:#1D2436;overflow:hidden}.forca .barra-f2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amarelo),var(--verde))}
+.forca b{font-size:15px;color:var(--texto)}
+.sinal.tarde{animation:none;box-shadow:none;border-color:#3A4560;background:var(--card)}
+.sinal.tarde .dir,.sinal.tarde .ret{opacity:.35}
+.passou{margin-top:14px;padding:12px 16px;border-radius:12px;background:#2A1A06;border:1px solid var(--amarelo);color:var(--amarelo);font-size:14px;font-weight:800}
+.robo{margin-top:14px}.robo .cab{animation:flutua 2.4s ease-in-out infinite}.robo .olho{animation:olhar 2.2s ease-in-out infinite}.robo .ant{animation:pisca 1s steps(1) infinite}
+.robo .graf{stroke-dasharray:160;stroke-dashoffset:160;animation:traca 2.6s linear infinite}.robo .scan{animation:varre 2.6s linear infinite}
+.pontos::after{content:"";animation:pontos 1.2s steps(4) infinite}
+@keyframes flutua{50%{transform:translateY(-3px)}}@keyframes olhar{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes traca{to{stroke-dashoffset:0}}@keyframes varre{0%{transform:translateX(0)}100%{transform:translateX(150px)}}
+@keyframes pontos{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
 /* modo retração e ativos */
 .barra-f{margin:0 0 16px}
 .barra-f .botoes{display:flex;gap:10px;flex-wrap:wrap}
