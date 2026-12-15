@@ -12,7 +12,6 @@ function ajustarResultado() {
 const POR = 50;
 let pagina = 0, total = 0;
 const $ = (id) => document.getElementById(id);
-const num = (v) => v == null ? '–' : String(+(+v).toPrecision(8));
 
 async function periodos() {
   const e = await rpc('estatisticas', filtro());
@@ -31,9 +30,8 @@ async function periodos() {
 }
 
 async function carregar() {
-  $('linhas').replaceChildren(h('tr', {}, h('td', { colspan: 9, class: 'vazio' }, 'Carregando…')));
+  $('linhas').replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'vazio' }, 'Carregando…')));
   try {
-    const ret = filtro().p_retracao;
     const r = await rpc('historico', { p_dias: +$('fDias').value, p_ativo: $('fAtivo').value || null, p_resultado: $('fRes').value || null, p_limite: POR, p_offset: pagina * POR, ...filtro() });
     total = r.total;
     const sel = $('fAtivo'), atual = sel.value;
@@ -42,14 +40,13 @@ async function carregar() {
     $('linhas').replaceChildren(...(r.itens.length ? r.itens.map((s) => h('tr', {},
       h('td', { class: 'mono sub' }, dataHora(s.entry_time)), h('td', { style: 'font-weight:600' }, s.asset),
       h('td', { class: 'mono ' + (s.direction === 'CALL' ? 'verde' : 'vermelho'), style: 'font-weight:700' }, SETA[s.direction] + ' ' + ROTULO[s.direction]),
-      h('td', { class: 'mono' }, s.nome || '–'), h('td', { class: 'mono' }, s.defesas ?? '–'), h('td', { class: 'sub' }, s.mao || '–'),
-      h('td', { class: 'mono' }, num(ret ? (s.result === 'NAO_PEGOU' ? null : s.retracao_preco) : s.entry_price)), h('td', { class: 'mono' }, num(s.close_price)),
-      h('td', {}, h('span', { class: 'pilula ' + s.result }, RES[s.result] || s.result)))) : [h('tr', {}, h('td', { colspan: 9, class: 'vazio' }, 'Nenhum sinal nesse filtro.'))]));
+      h('td', { class: 'mono' }, s.nome || '–'), h('td', { class: 'mono' }, s.defesas ?? '–'),
+      h('td', {}, h('span', { class: 'pilula ' + s.result }, RES[s.result] || s.result)))) : [h('tr', {}, h('td', { colspan: 6, class: 'vazio' }, 'Nenhum sinal nesse filtro.'))]));
     const ini = total ? pagina * POR + 1 : 0, fim = Math.min(total, (pagina + 1) * POR);
     $('info').textContent = `Mostrando ${ini}–${fim} de ${total}`;
     $('ant').disabled = pagina === 0; $('prox').disabled = fim >= total;
   } catch (e) {
-    $('linhas').replaceChildren(h('tr', {}, h('td', { colspan: 9, class: 'vazio' }, 'Sem conexão. Recarregue a página.')));
+    $('linhas').replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'vazio' }, 'Sem conexão. Recarregue a página.')));
   }
 }
 

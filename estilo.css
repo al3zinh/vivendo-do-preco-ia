@@ -82,7 +82,7 @@ label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--sub)
 @keyframes pontos{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
 /* modo retração e ativos */
-.regua-f{cursor:pointer}.regua-f input{width:120px;padding:0;accent-color:var(--amarelo);border:0;background:none}.regua-f.on{border-color:var(--amarelo);color:var(--amarelo)}
+.regua-f{cursor:pointer;flex-direction:row;color:#B6BDCE;font-size:15px}.regua-f input{width:120px;padding:0;accent-color:var(--amarelo);border:0;background:none}.regua-f.on{border-color:var(--amarelo);color:var(--amarelo)}
 
 .barra-f{margin:0 0 16px}
 .barra-f .botoes{display:flex;gap:10px;flex-wrap:wrap}
