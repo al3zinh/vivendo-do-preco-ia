@@ -99,13 +99,13 @@ export async function rpc(nome, args) {
 // ----- Preferências do aluno: modo retração e ativos que ele opera (ficam salvas neste navegador) -----
 const CATS = [['todos', 'Todos'], ['cripto', 'Cripto'], ['forex', 'Forex'], ['commodities', 'Commodities']];
 export function pref() {
-  try { return Object.assign({ retracao: false, forte: false, cat: 'todos', ativos: [] }, JSON.parse(localStorage.getItem('vdp-pref') || '{}')); }
-  catch (e) { return { retracao: false, forte: false, cat: 'todos', ativos: [] }; }
+  try { return Object.assign({ retracao: false, forcaMin: 80, cat: 'todos', ativos: [] }, JSON.parse(localStorage.getItem('vdp-pref') || '{}')); }
+  catch (e) { return { retracao: false, forcaMin: 80, cat: 'todos', ativos: [] }; }
 }
 // argumentos das funções do servidor (sinal_ao_vivo, estatisticas, historico)
 export function filtro() {
   const p = pref();
-  return { p_retracao: !!p.retracao, p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forte: !!p.forte };
+  return { p_retracao: !!p.retracao, p_categoria: p.ativos.length ? null : p.cat, p_ativos: p.ativos.length ? p.ativos : null, p_forca_min: (p.forcaMin || 80) > 80 ? p.forcaMin : null };
 }
 // Botões "Modo retração" e "Ativos". aoMudar() é chamado depois de cada troca.
 export function barraFiltros(aoMudar) {
@@ -113,8 +113,11 @@ export function barraFiltros(aoMudar) {
   const salvar = () => { try { localStorage.setItem('vdp-pref', JSON.stringify(p)); } catch (e) {} mostrar(); aoMudar(); };
   const btRet = h('button', { class: 'chave', type: 'button', title: 'Ligado: só conta o WIN pego na retração; se o preço não chegou, fica "não pegou"',
     onclick: () => { p.retracao = !p.retracao; salvar(); } }, h('i', { class: 'bola' }), 'Modo retração');
-  const btForte = h('button', { class: 'chave', type: 'button', title: 'Mostrar só os sinais fortes (★)',
-    onclick: () => { p.forte = !p.forte; salvar(); } }, h('i', { class: 'bola' }), '★ Só sinais fortes');
+  // régua: força mínima dos sinais (80 = todos)
+  const valForca = h('b', { class: 'mono' }, '80');
+  const regua = h('input', { type: 'range', min: 80, max: 98, step: 1, value: 80, 'aria-label': 'Força mínima dos sinais',
+    oninput: (e) => { valForca.textContent = e.target.value; }, onchange: (e) => { p.forcaMin = +e.target.value; salvar(); } });
+  const btForte = h('label', { class: 'chave regua-f', title: 'Arraste para escolher a força mínima dos sinais (80 = todos)' }, '★ Força mínima', regua, valForca);
   const btAt = h('button', { class: 'chave', type: 'button', 'aria-expanded': 'false', onclick: () => alternar() }, 'Ativos: Todos ▾');
   const caixa = h('div', { class: 'escolha card', hidden: true });
   function texto() {
@@ -123,7 +126,7 @@ export function barraFiltros(aoMudar) {
   }
   function mostrar() {
     btRet.classList.toggle('on', p.retracao); btRet.setAttribute('aria-pressed', p.retracao ? 'true' : 'false');
-    btForte.classList.toggle('on', !!p.forte); btForte.setAttribute('aria-pressed', p.forte ? 'true' : 'false');
+    regua.value = p.forcaMin || 80; valForca.textContent = regua.value; btForte.classList.toggle('on', (p.forcaMin || 80) > 80);
     btAt.lastChild.textContent = 'Ativos: ' + texto() + ' ▾';
     btAt.classList.toggle('on', p.cat !== 'todos' || p.ativos.length > 0);
     if (!caixa.hidden) desenhar();

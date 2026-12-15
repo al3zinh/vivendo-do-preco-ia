@@ -43,10 +43,6 @@ function desenharSinal(novo) {
   for (const [k, v] of Object.entries({ cx: 58, cy: 58, r: 52, fill: 'none', stroke: cor, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-dasharray': ANEL, transform: 'rotate(-90 58 58)' })) refAnel.setAttribute(k, v);
   anel.append(fundo, refAnel);
   refTempo = h('b', { class: 'mono' }); refResto = h('span', {}, 'expira');
-  const chips = h('div', { class: 'chips' });
-  if (s.nome) chips.append(h('span', { class: 'chip mono' }, s.nome));
-  if (s.defesas != null) chips.append(h('span', { class: 'chip mono' }, s.defesas + ' defesas'));
-  if (s.mao) chips.append(h('span', { class: 'chip' + (/aumentar/i.test(s.mao) ? ' alta' : '') }, s.mao));
   refPassou = h('div', { class: 'passou', hidden: true }, '⏱ Passou dos 30 s: não pegue mais esta operação');
   elSinal.append(topo, h('div', { class: 'ativo disp' }, s.asset),
     h('div', { class: 'dir disp' }, svg(d === 'CALL' ? ['M12 20V4', 'M5 11l7-7 7 7'] : ['M12 4v16', 'M5 13l7 7 7-7'], 80, cor, 2.6), ROTULO[d]),
@@ -54,7 +50,7 @@ function desenharSinal(novo) {
     s.forte && h('div', { class: 'selo', title: 'Sinal forte: 6+ defesas (forex 9+), travou, sem mão reduzida' }, '★ SINAL FORTE'),
     s.forca != null && h('div', { class: 'forca', title: 'Nota de força do sinal (80 a 98), pelas defesas, a mão e o travamento. Não é a % de acerto.' },
       'FORÇA', h('span', { class: 'barra-f2' }, h('i', { style: 'width:' + Math.round((s.forca - 78) / 20 * 100) + '%' })), h('b', { class: 'mono' }, s.forca)),
-    chips, h('div', { class: 'sub mono', style: 'font-size:12px;margin-top:14px' }, 'entrada ' + hora(s.entry_time) + ' · ' + (s.expiration_minutes || 1) + ' min'));
+    h('div', { class: 'sub mono', style: 'font-size:12px;margin-top:14px' }, 'entrada ' + hora(s.entry_time) + ' · ' + (s.expiration_minutes || 1) + ' min'));
   // só o preço da retração (o ponto principal), na cor da operação
   const pr = s.retracao_preco ?? (s.retracao && s.retracao[0] ? s.retracao[0].preco : null);
   if (pr != null) {
