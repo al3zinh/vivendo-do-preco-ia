@@ -28,14 +28,15 @@ async function resumo() {
 
 function desenharAlunos() {
   const q = $('busca').value.trim().toLowerCase(), agora = Date.now();
-  const lista = alunos.filter((a) => !q || (a.email || '').toLowerCase().includes(q));
+  const soVip = $('soVip').checked;
+  const lista = alunos.filter((a) => (!q || (a.email || '').toLowerCase().includes(q)) && (!soVip || a.admin || new Date(a.vip_ate || 0).getTime() > agora));
   $('lista').replaceChildren(...(lista.length ? lista.map((a) => {
     const ate = a.vip_ate ? new Date(a.vip_ate).getTime() : 0, ativo = ate > agora;
     const status = a.admin ? h('span', { class: 'verde' }, 'admin') : ativo ? h('span', { class: 'verde' }, 'VIP até ' + dataHora(a.vip_ate)) :
       h('span', { class: 'sub' }, ate ? 'VIP venceu ' + dataHora(a.vip_ate) : 'sem VIP');
     const dar = (dias) => definir(a.email, new Date(Math.max(agora, ate) + dias * DIA).toISOString(), `+${dias} dias para ${a.email}.`);
     const bt = (txt, fn, sec) => h('button', { class: 'btn' + (sec ? ' sec' : ''), style: 'min-height:36px;padding:0 10px;font-size:13px', onclick: fn }, txt);
-    return h('tr', {}, h('td', {}, a.email), h('td', {}, status), h('td', { class: 'sub' }, dataHora(a.criado_em)),
+    return h('tr', {}, h('td', {}, a.email), h('td', {}, status), h('td', { class: 'sub' }, a.sem_conta ? 'ainda sem conta' : dataHora(a.criado_em)),
       h('td', {}, a.admin ? '' : h('div', { style: 'display:flex;gap:6px' }, bt('+7', () => dar(7)), bt('+30', () => dar(30)),
         ativo && bt('Tirar', () => definir(a.email, new Date().toISOString(), `VIP removido de ${a.email}.`), true))));
   }) : [h('tr', {}, h('td', { colspan: 4, class: 'vazio' }, alunos.length ? 'Nenhum e-mail com esse texto.' : 'Nenhum aluno ainda.'))]));
@@ -49,7 +50,7 @@ async function definir(email, ate, texto) {
     $('msg').replaceChildren(h('div', { class: 'msg ok' }, texto));
     await Promise.all([carregarAlunos(), resumo()]);
   } catch (e) {
-    $('msg').replaceChildren(h('div', { class: 'msg erro' }, /nao encontrado/.test(e.message) ? 'Nenhum aluno com esse e-mail. Ele precisa criar a conta primeiro.' : 'Não deu certo: ' + e.message));
+    $('msg').replaceChildren(h('div', { class: 'msg erro' }, /email invalido/.test(e.message) ? 'E-mail inválido.' : 'Não deu certo: ' + e.message));
   }
 }
 
@@ -61,6 +62,7 @@ $('form').addEventListener('submit', (ev) => {
   definir(email, new Date(base + dias * DIA).toISOString(), `VIP liberado por ${dias} dias para ${email}.`);
 });
 $('busca').addEventListener('input', desenharAlunos);
+$('soVip').addEventListener('change', desenharAlunos);
 
 function mostrarModo(ligado) {
   const b = $('modo');
