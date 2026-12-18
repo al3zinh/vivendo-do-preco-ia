@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivendo do Preço IA — o sinal na tela da corretora</title>
+<meta name="description" content="Uma IA lê 45 ativos a cada vela de 1 minuto e mostra a operação mais forte do minuto, por cima da corretora. Placar público, com os WIN e os LOSS.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css?v=20261217b">
+<style>
+  body{overflow-x:hidden}
+  .v{max-width:1040px;margin:0 auto;padding:0 20px}
+  .sec{padding:72px 0}
+  .hero{padding:64px 0 40px;text-align:center;position:relative}
+  .hero:before{content:"";position:absolute;inset:-120px -40% auto;height:520px;background:radial-gradient(closest-side,rgba(0,240,132,.16),transparent);z-index:-1}
+  .hero h1{font-family:Unbounded,sans-serif;font-size:clamp(30px,5.2vw,56px);line-height:1.08;margin:18px auto 18px;max-width:880px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--sub);max-width:680px;margin:0 auto 30px;line-height:1.6}
+  .selo-top{display:inline-flex;gap:8px;align-items:center;border:1px solid #1E2A3D;border-radius:99px;padding:6px 14px;font-size:13px;color:var(--sub)}
+  .pulso{width:8px;height:8px;border-radius:50%;background:#00F084;box-shadow:0 0 0 0 rgba(0,240,132,.6);animation:pulso 1.6s infinite}
+  @keyframes pulso{70%{box-shadow:0 0 0 10px rgba(0,240,132,0)}100%{box-shadow:0 0 0 0 rgba(0,240,132,0)}}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#00F084;color:#0A0E17;font-weight:800;font-size:18px;padding:18px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 40px rgba(0,240,132,.25);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+  .mini{font-size:13px;color:var(--sub);margin-top:12px}
+  .tela{margin:46px auto 0;max-width:760px;border:1px solid #1E2A3D;border-radius:18px;background:linear-gradient(180deg,#111726,#0A0E17);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .tela .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .dirx{font-family:Unbounded,sans-serif;font-size:40px;font-weight:800;color:#00F084}
+  .grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .pl{font-family:Unbounded,sans-serif;font-size:44px;font-weight:800}
+  h2.t{font-family:Unbounded,sans-serif;font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:0 0 14px}
+  .sub2{color:var(--sub);font-size:17px;line-height:1.6;max-width:720px}
+  .dor li{margin:10px 0;line-height:1.55}
+  .passo .n{font-family:Unbounded,sans-serif;color:#00F084;font-size:28px;font-weight:800}
+  .preco{text-align:center;border:1px solid #00F084;border-radius:20px;padding:36px 22px;background:radial-gradient(circle at 50% 0,#0D1A16,#0A0E17 70%)}
+  .preco .big{font-family:Unbounded,sans-serif;font-size:56px;font-weight:800}
+  details{border-bottom:1px solid #1E2A3D;padding:16px 0}
+  summary{cursor:pointer;font-weight:700;font-size:16px}
+  details p{color:var(--sub);line-height:1.6;margin:10px 0 0}
+  .fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .fade.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.pulso{animation:none}}
+  .fixo{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(10,14,23,.94);border-top:1px solid #1E2A3D;display:flex;justify-content:center;gap:14px;align-items:center;z-index:50;transform:translateY(110%);transition:transform .3s}
+  .fixo.on{transform:none}
+  .fixo .cta{font-size:15px;padding:12px 20px}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero v">
+    <span class="selo-top"><i class="pulso"></i> <span id="aoVivo">IA lendo 45 ativos agora</span></span>
+    <h1>O sinal aparece na tela da corretora. <span class="verde">Você só decide se entra.</span></h1>
+    <p class="lead">Uma IA lê 45 ativos a cada vela de 1 minuto, conta as defesas, os travamentos e as retrações, e mostra a operação mais forte do minuto com a direção, a força e o cronômetro.</p>
+    <a class="cta" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar o VIP por R$ 397/ano</a>
+    <div class="mini">Ou 12x de R$ 41,01 no cartão · 7 dias para desistir</div>
+
+    <div class="tela fade" aria-label="Exemplo de como o sinal aparece">
+      <div class="linha"><span class="rot">Sinal ao vivo · M1</span><span class="rot verde">★ SINAL FORTE</span></div>
+      <div class="linha" style="margin-top:14px">
+        <div><div class="sub" style="font-size:14px">Ativo</div><div style="font-size:24px;font-weight:800">Cardano</div></div>
+        <div class="dirx">▲ COMPRA</div>
+        <div style="text-align:right"><div class="sub" style="font-size:14px">Expira em</div><div class="mono" style="font-size:24px;font-weight:800">0:42</div></div>
+      </div>
+      <div class="sub" style="font-size:13px;margin-top:14px">Exemplo ilustrativo. O sinal real aparece no site e na extensão, por cima da Hezilex ou da Mamba Trade.</div>
+    </div>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">O placar fica aberto. Inclusive os LOSS.</h2>
+    <p class="sub2">Estes números saem direto do banco de dados do site, dos sinais fortes, e se atualizam sozinhos. Qualquer pessoa pode conferir o histórico completo, operação por operação.</p>
+    <div class="grade3" style="margin-top:24px">
+      <div class="card"><div class="rot">Sinais fortes hoje</div><div class="pl" id="pHoje">…</div><div class="sub" id="pHojeWl"></div></div>
+      <div class="card"><div class="rot">Últimos 7 dias</div><div class="pl" id="p7">…</div><div class="sub" id="p7Wl"></div></div>
+      <div class="card"><div class="rot">Maior sequência de WIN hoje</div><div class="pl verde" id="pSeq">…</div><div class="sub">seguidos</div></div>
+    </div>
+    <p class="mini"><a href="historico.html" class="verde">Ver o histórico completo</a> · Resultado passado não garante resultado futuro.</p>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">Você conhece esse minuto.</h2>
+    <ul class="dor sub2" style="padding-left:20px">
+      <li>Cinco gráficos abertos e o melhor ponto aparece justo no ativo que você não estava olhando.</li>
+      <li>Você vê a entrada com 40 segundos de vela e entra atrasado, porque já tinha esperado demais.</li>
+      <li>Depois de dois LOSS, a próxima entrada já não segue regra nenhuma. Segue a vontade de recuperar.</li>
+    </ul>
+    <p class="sub2" style="margin-top:18px">A IA não cansa, não tem pressa e olha os 45 ativos ao mesmo tempo. Ela aplica as mesmas regras do operacional Vivendo do Preço em cada vela, do mesmo jeito, o dia inteiro.</p>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">Como funciona</h2>
+    <div class="grade3" style="margin-top:18px">
+      <div class="card passo"><div class="n">1</div><b>A vela fecha</b><p class="sub">A IA lê a vela de 1 minuto que acabou de fechar em cada ativo e conta defesas, travamento e retração.</p></div>
+      <div class="card passo"><div class="n">2</div><b>Sai o mais forte</b><p class="sub">Entre todos os ativos que você escolheu, aparece só a operação mais forte do minuto, com nota de força de 80 a 98.</p></div>
+      <div class="card passo"><div class="n">3</div><b>Você entra na hora</b><p class="sub">Um clique no ativo abre ele na corretora. O cronômetro avisa quando passou dos 30 segundos e não vale mais entrar.</p></div>
+    </div>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">O que você recebe</h2>
+    <div class="grade3" style="margin-top:18px">
+      <div class="card"><b>Sinal ao vivo no site</b><p class="sub">Direção, força, selo de sinal forte e cronômetro, com alerta sonoro.</p></div>
+      <div class="card"><b>Extensão do Chrome</b><p class="sub">A janelinha fica por cima da corretora, troca o ativo sozinha e desenha a linha da retração no gráfico.</p></div>
+      <div class="card"><b>Filtros do seu jeito</b><p class="sub">Só cripto, só forex, só os ativos que você opera, só sinais fortes ou força mínima.</p></div>
+      <div class="card"><b>Histórico e ranking</b><p class="sub">Todos os sinais com resultado e os ativos que mais acertaram hoje.</p></div>
+    </div>
+  </section>
+
+  <section class="sec v fade">
+    <div class="preco">
+      <div class="rot verde">VIP ANUAL</div>
+      <div class="big" style="margin-top:10px">R$ 397<span class="sub" style="font-size:18px"> /ano</span></div>
+      <p class="sub2" style="margin:10px auto 26px">Dá R$ 1,09 por dia pelos sinais do ano inteiro. No cartão, sai em 12x de R$ 41,01.</p>
+      <a class="cta" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar o VIP por R$ 397/ano</a>
+      <p class="mini">Pague com o mesmo e-mail da sua conta no site: o VIP libera na hora. Você tem 7 dias para pedir o dinheiro de volta.</p>
+    </div>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">Perguntas</h2>
+    <details><summary>A IA garante lucro?</summary><p>Não. Opções binárias são de alto risco e nenhum sinal acerta sempre. Por isso o placar fica aberto com os LOSS. Use gestão de banca e opere só o valor que você pode perder.</p></details>
+    <details><summary>Funciona em qual corretora?</summary><p>O sinal aparece em qualquer corretora aberta no Chrome. A troca automática de ativo funciona na Hezilex e na Mamba Trade.</p></details>
+    <details><summary>Preciso entender de análise?</summary><p>Não para seguir o sinal. Quem quer entender o porquê de cada entrada tem o ebook Vivendo do Preço, com o operacional completo.</p></details>
+    <details><summary>Funciona no celular?</summary><p>O site funciona no celular. A extensão é só para o Chrome do computador.</p></details>
+    <details><summary>Como cancelo?</summary><p>A assinatura renova uma vez por ano. Você cancela quando quiser e o VIP continua até o fim do ano pago.</p></details>
+  </section>
+
+  <section class="sec v fade" style="text-align:center">
+    <h2 class="t">O próximo sinal sai no próximo minuto.</h2>
+    <p class="sub2" style="margin:0 auto 26px">Assine agora e ele aparece direto na sua tela.</p>
+    <a class="cta" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar o VIP por R$ 397/ano</a>
+    <p class="mini" style="margin-top:40px">Vivendo do Preço IA · Alezinh Trader · Opções binárias são de alto risco. Os sinais são análises e não garantem lucro.</p>
+  </section>
+</main>
+
+<div class="fixo" id="fixo"><span class="sub" style="font-size:14px">VIP anual · R$ 397</span><a class="cta" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar</a></div>
+
+<script type="module">
+import { rpc } from './comum.js?v=20261217b';
+// entrada suave de cada bloco ao rolar
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach((el) => io.observe(el));
+// barra de compra fixa depois do topo
+const fixo = document.getElementById('fixo');
+addEventListener('scroll', () => fixo.classList.toggle('on', scrollY > innerHeight * 0.9), { passive: true });
+// placar real dos sinais fortes
+const $ = (id) => document.getElementById(id);
+const pct = (p) => p && p.taxa != null ? String(p.taxa).replace('.', ',') + '%' : '—';
+const wl = (p) => p ? p.win + ' WIN · ' + p.loss + ' LOSS' : '';
+async function placar() {
+  try {
+    const e = await rpc('estatisticas', { p_forte: true });
+    $('pHoje').textContent = pct(e.periodos.hoje); $('pHojeWl').textContent = wl(e.periodos.hoje);
+    $('p7').textContent = pct(e.periodos.sete); $('p7Wl').textContent = wl(e.periodos.sete);
+    $('pSeq').textContent = e.seq_max_hoje;
+  } catch (err) { ['pHoje', 'p7', 'pSeq'].forEach((id) => { $(id).textContent = '—'; }); }
+}
+placar(); setInterval(placar, 60000);
+</script>
+</body>
+</html>
