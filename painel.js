@@ -101,12 +101,18 @@ function desenharSala() {
   const sala = document.getElementById('sala');
   const ult = dados.ultimos || [];
   sala.replaceChildren(...(ult.length ? ult.slice(0, 8).map(linhaSinal) : [h('div', { class: 'vazio' }, 'Nenhum sinal fechado ainda.')]));
-  // fita no topo com os últimos resultados (duas voltas seguidas para rolar sem emenda)
-  const itens = ult.map((u) => h('span', { class: 'fita-i' }, h('b', {}, u.asset), ' ',
-    h('span', { class: u.direction === 'CALL' ? 'verde' : 'vermelho' }, u.direction === 'CALL' ? '▲' : '▼'), ' ',
-    h('span', { class: 'fita-r ' + u.result }, u.result === 'NAO_PEGOU' ? 'não pegou' : u.result)));
+}
+
+// fita no topo: variação de 24 h de cada ativo (duas voltas seguidas para rolar sem emenda)
+async function desenharFita() {
+  let lista = [];
+  try { lista = await rpc('variacao_ativos'); } catch (e) { return; }
+  if (!lista.length) return;
+  const itens = lista.map((a) => h('span', { class: 'fita-i' }, h('b', {}, a.ativo), ' ',
+    h('span', { class: a.pct >= 0 ? 'verde' : 'vermelho' }, (a.pct >= 0 ? '▲ +' : '▼ ') + Number(a.pct).toFixed(2).replace('.', ',') + '%')));
   document.getElementById('fita').replaceChildren(...itens, ...itens.map((n) => n.cloneNode(true)));
 }
+desenharFita(); setInterval(() => { if (!document.hidden) desenharFita(); }, 60000);
 
 async function buscarAoVivo() {
   if (document.hidden) return;
