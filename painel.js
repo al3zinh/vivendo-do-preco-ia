@@ -47,13 +47,14 @@ function desenharSinal(novo) {
   anel.append(fundo, refAnel);
   refTempo = h('b', { class: 'mono' }); refResto = h('span', {}, 'expira');
   refPassou = h('div', { class: 'passou', hidden: true }, '⏱ Passou dos 30 s: não pegue mais esta operação');
-  elSinal.append(topo, h('div', { class: 'ativo disp' }, s.asset),
+  // append nativo escreve 'false' na tela: tira os itens vazios (selo forte, força)
+  elSinal.append(...[topo, h('div', { class: 'ativo disp' }, s.asset),
     h('div', { class: 'dir disp' }, svg(d === 'CALL' ? ['M12 20V4', 'M5 11l7-7 7 7'] : ['M12 4v16', 'M5 13l7 7 7-7'], 80, cor, 2.6), ROTULO[d]),
     h('div', { class: 'anel' }, anel, h('div', {}, refTempo, refResto)),
     s.forte && h('div', { class: 'selo', title: 'Sinal forte: 6+ defesas (forex 9+), travou, sem mão reduzida' }, '★ SINAL FORTE'),
     s.forca != null && h('div', { class: 'forca', title: 'Nota de força do sinal (80 a 98), pelas defesas, a mão e o travamento. Não é a % de acerto.' },
       'FORÇA', h('span', { class: 'barra-f2' }, h('i', { style: 'width:' + Math.round((s.forca - 78) / 20 * 100) + '%' })), h('b', { class: 'mono' }, s.forca)),
-    h('div', { class: 'sub mono', style: 'font-size:12px;margin-top:14px' }, 'entrada ' + hora(s.entry_time) + ' · ' + (s.expiration_minutes || 1) + ' min'));
+    h('div', { class: 'sub mono', style: 'font-size:12px;margin-top:14px' }, 'entrada ' + hora(s.entry_time) + ' · ' + (s.expiration_minutes || 1) + ' min')].filter(Boolean));
   // só o preço da retração (o ponto principal), na cor da operação
   const pr = s.retracao_preco ?? (s.retracao && s.retracao[0] ? s.retracao[0].preco : null);
   if (pr != null) {
