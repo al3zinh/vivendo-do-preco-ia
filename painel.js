@@ -1,5 +1,5 @@
 // Painel ao vivo: card do sinal, placar, sala (últimos) e ranking.
-import { montar, rpc, h, svg, ICONE, ROTULO, hora, mss, linhaSinal, apitar, somLigado, barraFiltros, filtro } from './comum.js?v=20261215e';
+import { montar, rpc, h, svg, ICONE, ROTULO, hora, mss, linhaSinal, apitar, somLigado, barraFiltros, filtro } from './comum.js?v=20261217';
 
 const elSinal = document.getElementById('sinal');
 let dados = null, offset = 0, chave = null, refTempo = null, refAnel = null, refResto = null, refEq = null, refPassou = null, refSub = null;
@@ -11,7 +11,7 @@ montar('sinal', (on) => { if (refEq) refEq.style.display = on ? '' : 'none'; });
 // trocar o modo ou os ativos não é sinal novo: não apita
 document.querySelector('.palco').before(barraFiltros(() => { chave = null; dados = null; buscarAoVivo(); buscarPlacar(); }));
 // quantos ativos a IA lê
-rpc('ativos_lista').then((l) => { if (l && l.length) document.getElementById('leitura').textContent = l.length + ' ativos lidos a cada vela de 1 e 5 minutos: defesas, travamentos e retrações.'; }).catch(() => {});
+rpc('ativos_lista').then((l) => { if (l && l.length) document.getElementById('leitura').textContent = l.length + ' ativos lidos a cada vela de 1 minuto: defesas, travamentos e retrações.'; }).catch(() => {});
 const ARCO = 2 * Math.PI * 50;
 
 function desenharSinal(novo) {
