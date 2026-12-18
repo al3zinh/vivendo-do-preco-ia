@@ -99,8 +99,8 @@ export async function rpc(nome, args) {
 // ----- Preferências do aluno: modo retração e ativos que ele opera (ficam salvas neste navegador) -----
 const CATS = [['todos', 'Todos'], ['cripto', 'Cripto'], ['forex', 'Forex'], ['commodities', 'Commodities']];
 export function pref() {
-  try { return Object.assign({ retracao: false, forcaMin: 80, cat: 'todos', ativos: [] }, JSON.parse(localStorage.getItem('vdp-pref') || '{}')); }
-  catch (e) { return { retracao: false, forcaMin: 80, cat: 'todos', ativos: [] }; }
+  try { return Object.assign({ retracao: false, forcaMin: 80, cat: 'todos', ativos: [], forte: true }, JSON.parse(localStorage.getItem('vdp-pref') || '{}')); }
+  catch (e) { return { retracao: false, forcaMin: 80, cat: 'todos', ativos: [], forte: true }; }
 }
 // argumentos das funções do servidor (sinal_ao_vivo, estatisticas, historico)
 export function filtro() {
