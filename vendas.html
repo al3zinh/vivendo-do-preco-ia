@@ -11,7 +11,16 @@
 <style>
   body{overflow-x:hidden}
   .v{max-width:1040px;margin:0 auto;padding:0 20px}
-  .sec{padding:72px 0}
+  .sec{padding:44px 0}
+  .topo-v{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1040px;margin:0 auto}
+  .topo-v a.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.5px}
+  .prova{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0;font-size:13px}
+  .prova b{font-family:Unbounded,sans-serif}
+  .bolas{display:flex;gap:5px;justify-content:center;margin-top:10px}
+  .bolas i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-style:normal;font-weight:800;color:#0A0E17}
+  .bolas i.W{background:#00F084}.bolas i.L{background:#FF3D5E;color:#fff}
+  .garantia{display:flex;gap:16px;align-items:center;border:1px dashed #2A3550;border-radius:16px;padding:18px;margin-top:18px}
+  .garantia .g7{font-family:Unbounded,sans-serif;font-size:34px;font-weight:800;color:#00F084;min-width:64px;text-align:center}
   .hero{padding:64px 0 40px;text-align:center;position:relative}
   .hero:before{content:"";position:absolute;inset:-120px -40% auto;height:520px;background:radial-gradient(closest-side,rgba(0,240,132,.16),transparent);z-index:-1}
   .hero h1{font-family:Unbounded,sans-serif;font-size:clamp(30px,5.2vw,56px);line-height:1.08;margin:18px auto 18px;max-width:880px}
@@ -45,6 +54,7 @@
 </style>
 </head>
 <body>
+<header class="topo-v"><a class="logo" href="index.html"><img src="icone.png" width="28" height="28" alt="" style="border-radius:6px">VIVENDO DO PREÇO<span class="verde">.IA</span></a><a class="sub" href="conta.html" style="font-size:14px">Entrar</a></header>
 <main>
   <section class="hero v">
     <span class="selo-top"><i class="pulso"></i> <span id="aoVivo">IA lendo 45 ativos agora</span></span>
@@ -52,6 +62,8 @@
     <p class="lead">Uma IA lê 45 ativos a cada vela de 1 minuto, conta as defesas, os travamentos e as retrações, e mostra a operação mais forte do minuto com a direção, a força e o cronômetro.</p>
     <a class="cta" href="#planos">Ver os planos VIP</a>
     <div class="mini">A partir de R$ 41 por mês no plano anual · 7 dias para desistir</div>
+    <div class="prova"><span class="sub">Sinais fortes nos últimos 7 dias:</span> <b class="verde" id="h7">…</b> <span class="sub" id="h7wl"></span></div>
+    <div class="bolas" id="bolas" aria-label="Resultado dos últimos sinais fortes"></div>
 
     <div class="tela fade" aria-label="Exemplo de como o sinal aparece">
       <div class="linha"><span class="rot">Sinal ao vivo · M1</span><span class="rot verde">★ SINAL FORTE</span></div>
@@ -108,10 +120,19 @@
     <h2 class="t" style="text-align:center">Escolha o seu plano</h2>
     <div class="grade3" style="margin-top:24px;align-items:stretch">
       <div class="card" style="text-align:center"><div class="rot">Mensal</div><div class="pl" style="font-size:36px;margin:12px 0 4px">R$ 97</div><div class="sub">por mês</div><a class="cta" style="font-size:15px;padding:12px 18px;margin-top:18px;background:#1E2A3D;color:#fff;box-shadow:none" href="https://pay.cakto.com.br/3dnoota" target="_blank" rel="noopener">Assinar mensal</a></div>
-      <div class="preco" style="padding:26px 18px"><div class="rot verde">ANUAL · MAIS ESCOLHIDO</div><div class="big" style="font-size:44px;margin-top:10px">R$ 497</div><div class="sub">por ano · sai R$ 41 por mês, menos da metade do mensal · até 12x</div><a class="cta" style="margin-top:18px" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar anual</a></div>
       <div class="card" style="text-align:center"><div class="rot">Trimestral</div><div class="pl" style="font-size:36px;margin:12px 0 4px">R$ 247</div><div class="sub">a cada 3 meses · R$ 82/mês</div><a class="cta" style="font-size:15px;padding:12px 18px;margin-top:18px;background:#1E2A3D;color:#fff;box-shadow:none" href="https://pay.cakto.com.br/38n4wzq" target="_blank" rel="noopener">Assinar trimestral</a></div>
+    
+      <div class="preco" style="padding:26px 18px"><div class="rot verde">ANUAL · MELHOR PREÇO</div><div class="big" style="font-size:44px;margin-top:10px">R$ 497</div><div class="sub">por ano · sai R$ 41 por mês, menos da metade do mensal · até 12x</div><a class="cta" style="margin-top:18px" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar anual</a></div>
     </div>
-    <p class="mini" style="text-align:center">Pague com o mesmo e-mail da sua conta no site: o VIP libera na hora. Você tem 7 dias para pedir o dinheiro de volta.</p>
+    <div class="garantia"><div class="g7">7<span style="font-size:14px"> dias</span></div><div><b>Teste com o dinheiro de volta</b><p class="sub" style="margin:4px 0 0">Assine, acompanhe os sinais por 7 dias e, se não fizer sentido para você, peça o reembolso pela Cakto. Pague com o mesmo e-mail da sua conta no site e o VIP libera na hora.</p></div></div>
+  </section>
+
+  <section class="sec v fade">
+    <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <img src="icone.png" width="64" height="64" alt="" style="border-radius:14px">
+      <div style="flex:1;min-width:240px"><div class="rot">Quem está por trás</div><b style="font-size:18px">Alezinh Trader</b>
+        <p class="sub" style="margin:6px 0 0;line-height:1.6">Autor do ebook Vivendo do Preço. A IA aplica o mesmo operacional do livro, com defesas, travamento e retração, em 45 ativos ao mesmo tempo.</p></div>
+    </div>
   </section>
 
   <section class="sec v fade">
@@ -151,9 +172,20 @@ async function placar() {
     $('pHoje').textContent = pct(e.periodos.hoje); $('pHojeWl').textContent = wl(e.periodos.hoje);
     $('p7').textContent = pct(e.periodos.sete); $('p7Wl').textContent = wl(e.periodos.sete);
     $('pSeq').textContent = e.seq_max_hoje;
+    $('h7').textContent = pct(e.periodos.sete); $('h7wl').textContent = '(' + wl(e.periodos.sete) + ')';
   } catch (err) { ['pHoje', 'p7', 'pSeq'].forEach((id) => { $(id).textContent = '—'; }); }
 }
 placar(); setInterval(placar, 60000);
+async function bolas() {
+  try {
+    const v = await rpc('sinal_ao_vivo', { p_forte: true });
+    $('bolas').replaceChildren(...(v.ultimos || []).slice(0, 10).reverse().map((u) => {
+      const i = document.createElement('i'), w = u.result !== 'LOSS';
+      i.className = w ? 'W' : 'L'; i.textContent = w ? 'W' : 'L'; i.title = u.asset; return i;
+    }));
+  } catch (err) {}
+}
+bolas(); setInterval(bolas, 60000);
 </script>
 </body>
 </html>
