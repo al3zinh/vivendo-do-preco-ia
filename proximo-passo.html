@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Próximo passo — Vivendo do Preço IA</title>
+<meta name="description" content="Você já tem o método do ebook. Veja a IA aplicando ele ao vivo em 45 ativos.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css?v=20261217b">
+<style>
+  body{overflow-x:hidden}
+  .v{max-width:1040px;margin:0 auto;padding:0 20px}
+  .sec{padding:44px 0}
+  .topo-v{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1040px;margin:0 auto}
+  .topo-v a.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.5px}
+  .prova{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0;font-size:13px}
+  .prova b{font-family:Unbounded,sans-serif}
+  .bolas{display:flex;gap:5px;justify-content:center;margin-top:10px}
+  .bolas i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-style:normal;font-weight:800;color:#0A0E17}
+  .bolas i.W{background:#00F084}.bolas i.L{background:#FF3D5E;color:#fff}
+  .garantia{display:flex;gap:16px;align-items:center;border:1px dashed #2A3550;border-radius:16px;padding:18px;margin-top:18px}
+  .garantia .g7{font-family:Unbounded,sans-serif;font-size:34px;font-weight:800;color:#00F084;min-width:64px;text-align:center;white-space:nowrap;line-height:1}
+  .hero{padding:64px 0 40px;text-align:center;position:relative}
+  .hero:before{content:"";position:absolute;inset:-120px -40% auto;height:520px;background:radial-gradient(closest-side,rgba(0,240,132,.16),transparent);z-index:-1}
+  .hero h1{font-family:Unbounded,sans-serif;font-size:clamp(30px,5.2vw,56px);line-height:1.08;margin:18px auto 18px;max-width:880px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--sub);max-width:680px;margin:0 auto 30px;line-height:1.6}
+  .selo-top{display:inline-flex;gap:8px;align-items:center;border:1px solid #1E2A3D;border-radius:99px;padding:6px 14px;font-size:13px;color:var(--sub)}
+  .pulso{width:8px;height:8px;border-radius:50%;background:#00F084;box-shadow:0 0 0 0 rgba(0,240,132,.6);animation:pulso 1.6s infinite}
+  @keyframes pulso{70%{box-shadow:0 0 0 10px rgba(0,240,132,0)}100%{box-shadow:0 0 0 0 rgba(0,240,132,0)}}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#00F084;color:#0A0E17;font-weight:800;font-size:18px;padding:18px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 40px rgba(0,240,132,.25);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+  .mini{font-size:13px;color:var(--sub);margin-top:12px}
+  .tela{margin:46px auto 0;max-width:760px;border:1px solid #1E2A3D;border-radius:18px;background:linear-gradient(180deg,#111726,#0A0E17);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .tela .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .dirx{font-family:Unbounded,sans-serif;font-size:40px;font-weight:800;color:#00F084}
+  .grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .pl{font-family:Unbounded,sans-serif;font-size:44px;font-weight:800}
+  h2.t{font-family:Unbounded,sans-serif;font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:0 0 14px}
+  .sub2{color:var(--sub);font-size:17px;line-height:1.6;max-width:720px}
+  .dor li{margin:10px 0;line-height:1.55}
+  .passo .n{font-family:Unbounded,sans-serif;color:#00F084;font-size:28px;font-weight:800}
+  .preco{text-align:center;border:1px solid #00F084;border-radius:20px;padding:36px 22px;background:radial-gradient(circle at 50% 0,#0D1A16,#0A0E17 70%)}
+  .preco .big{font-family:Unbounded,sans-serif;font-size:56px;font-weight:800}
+  details{border-bottom:1px solid #1E2A3D;padding:16px 0}
+  summary{cursor:pointer;font-weight:700;font-size:16px}
+  details p{color:var(--sub);line-height:1.6;margin:10px 0 0}
+  .fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .fade.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.pulso{animation:none}}
+  .fixo{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(10,14,23,.94);border-top:1px solid #1E2A3D;display:flex;justify-content:center;gap:14px;align-items:center;z-index:50;transform:translateY(110%);transition:transform .3s}
+  .fixo.on{transform:none}
+  .fixo .cta{font-size:15px;padding:12px 20px}
+</style>
+</head>
+<body>
+<header class="topo-v"><a class="logo" href="vendas.html"><img src="icone.png" width="28" height="28" alt="" style="border-radius:6px">VIVENDO DO PREÇO<span class="verde">.IA</span></a></header>
+<main>
+  <section class="hero v">
+    <span class="selo-top"><i class="pulso"></i> Compra do ebook confirmada</span>
+    <h1>Você já tem o método. <span class="verde">Agora veja ele rodando ao vivo.</span></h1>
+    <p class="lead">O ebook ensina a ler o preço. A IA faz essa leitura em 45 ativos ao mesmo tempo, em cada vela de 1 minuto, e mostra a operação mais forte do minuto na sua tela.</p>
+    <a class="cta" href="#planos">Ver os planos da IA</a>
+    <div class="mini">A partir de R$ 41 por mês no plano anual · 7 dias para desistir</div>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">O que você aprendeu, a IA aplica por você.</h2>
+    <div class="grade3" style="margin-top:20px">
+      <div class="card"><div class="rot">Só com o ebook</div><p class="sub" style="line-height:1.6">Você abre o gráfico, conta as defesas, confere o travamento e a retração e decide a entrada. Funciona, mas só em um ou dois ativos por vez.</p></div>
+      <div class="card" style="border-color:#00F084"><div class="rot verde">Com a IA</div><p class="sub" style="line-height:1.6">As mesmas regras rodam em 45 ativos, em toda vela fechada. Aparece a direção, a força e o cronômetro, e você só decide se entra.</p></div>
+    </div>
+  </section>
+
+  <section class="sec v fade">
+    <h2 class="t">O placar fica aberto. Inclusive os LOSS.</h2>
+    <p class="sub2">Estes números saem direto do banco de dados do site, dos sinais fortes, e se atualizam sozinhos.</p>
+    <div class="grade3" style="margin-top:24px">
+      <div class="card"><div class="rot">Sinais fortes hoje</div><div class="pl" id="pHoje">…</div><div class="sub" id="pHojeWl"></div></div>
+      <div class="card"><div class="rot">Últimos 7 dias</div><div class="pl" id="p7">…</div><div class="sub" id="p7Wl"></div></div>
+      <div class="card"><div class="rot">Maior sequência de WIN hoje</div><div class="pl verde" id="pSeq">…</div><div class="sub">seguidos</div></div>
+    </div>
+    <p class="mini"><a href="historico.html" class="verde">Ver o histórico completo</a> · Resultado passado não garante resultado futuro.</p>
+  </section>
+
+  <section class="sec v fade" id="planos">
+    <h2 class="t" style="text-align:center">Escolha o seu plano</h2>
+    <div class="grade3" style="margin-top:24px;align-items:stretch">
+      <div class="card" style="text-align:center"><div class="rot">Mensal</div><div class="pl" style="font-size:36px;margin:12px 0 4px">R$ 97</div><div class="sub">por mês</div><a class="cta" style="font-size:15px;padding:12px 18px;margin-top:18px;background:#1E2A3D;color:#fff;box-shadow:none" href="https://pay.cakto.com.br/3dnoota" target="_blank" rel="noopener">Assinar mensal</a></div>
+      <div class="card" style="text-align:center"><div class="rot">Trimestral</div><div class="pl" style="font-size:36px;margin:12px 0 4px">R$ 247</div><div class="sub">a cada 3 meses · R$ 82/mês</div><a class="cta" style="font-size:15px;padding:12px 18px;margin-top:18px;background:#1E2A3D;color:#fff;box-shadow:none" href="https://pay.cakto.com.br/38n4wzq" target="_blank" rel="noopener">Assinar trimestral</a></div>
+    
+      <div class="preco" style="padding:26px 18px"><div class="rot verde">ANUAL · MELHOR PREÇO</div><div class="big" style="font-size:44px;margin-top:10px">R$ 497</div><div class="sub">por ano · sai R$ 41 por mês, menos da metade do mensal · até 12x</div><a class="cta" style="margin-top:18px" href="https://pay.cakto.com.br/85ks89i" target="_blank" rel="noopener">Assinar anual</a></div>
+    </div>
+    <div class="garantia"><div class="g7">7<span style="font-size:14px"> dias</span></div><div><b>Teste com o dinheiro de volta</b><p class="sub" style="margin:4px 0 0">Assine, acompanhe os sinais por 7 dias e, se não fizer sentido para você, peça o reembolso pela Cakto. Pague com o mesmo e-mail da sua conta no site e o VIP libera na hora.</p></div></div>
+  </section>
+
+    <section class="sec v fade">
+    <h2 class="t">Perguntas</h2>
+    <details><summary>A IA garante lucro?</summary><p>Não. Opções binárias são de alto risco e nenhum sinal acerta sempre. Por isso o placar fica aberto com os LOSS. Use gestão de banca e opere só o valor que você pode perder.</p></details>
+    <details><summary>Preciso reler o ebook para usar a IA?</summary><p>Não. Mas quem leu entende por que cada sinal sai e consegue escolher melhor em quais entrar.</p></details>
+    <details><summary>Como libero o VIP?</summary><p>Crie sua conta no site e pague com o mesmo e-mail. O VIP libera na hora, sem esperar ninguém.</p></details>
+  </section>
+
+  <section class="sec v fade" style="text-align:center">
+    <a class="cta" href="#planos">Ver os planos da IA</a>
+    <p class="mini" style="margin-top:40px">Vivendo do Preço IA · Alezinh Trader · Opções binárias são de alto risco. Os sinais são análises e não garantem lucro.</p>
+  </section>
+</main>
+
+<div class="fixo" id="fixo"><span class="sub" style="font-size:14px">IA a partir de R$ 41/mês</span><a class="cta" href="#planos">Ver planos</a></div>
+
+<script type="module">
+import { rpc } from './comum.js?v=20261217b';
+// entrada suave de cada bloco ao rolar
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach((el) => io.observe(el));
+// barra de compra fixa depois do topo
+const fixo = document.getElementById('fixo');
+addEventListener('scroll', () => fixo.classList.toggle('on', scrollY > innerHeight * 0.9), { passive: true });
+// placar real dos sinais fortes
+const $ = (id) => document.getElementById(id);
+const pct = (p) => p && p.taxa != null ? String(p.taxa).replace('.', ',') + '%' : '—';
+const wl = (p) => p ? p.win + ' WIN · ' + p.loss + ' LOSS' : '';
+async function placar() {
+  try {
+    const e = await rpc('estatisticas', { p_forte: true });
+    $('pHoje').textContent = pct(e.periodos.hoje); $('pHojeWl').textContent = wl(e.periodos.hoje);
+    $('p7').textContent = pct(e.periodos.sete); $('p7Wl').textContent = wl(e.periodos.sete);
+    $('pSeq').textContent = e.seq_max_hoje;
+  } catch (err) { ['pHoje', 'p7', 'pSeq'].forEach((id) => { $(id).textContent = '—'; }); }
+}
+placar(); setInterval(placar, 60000);
+</script>
+</body>
+</html>
